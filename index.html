@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kayıt Formu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 300px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .success-message {
+      display: none;
+      font-size: 24px;
+      font-weight: bold;
+      color: #2c7;
+      text-align: center;
+      animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      position: absolute;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotateZ(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kayıt Formu</h1>
+
+  <form id="kayitFormu">
+    <input type="text" name="ad" placeholder="Ad" required />
+    <input type="text" name="soyad" placeholder="Soyad" required />
+    <input type="number" name="yas" placeholder="Yaş" required />
+    <input type="text" name="meslek" placeholder="Meslek" required />
+    <button type="submit">Kayıt Ol</button>
+  </form>
+
+  <div class="success-message" id="tesekkurMesaji">
+    🎉 Teşekkürler, odaya kayıt oldunuz! 🎉
+  </div>
+
+  <div class="confetti" id="confettiContainer"></div>
+
+  <script>
+    const form = document.getElementById('kayitFormu');
+    const mesaj = document.getElementById('tesekkurMesaji');
+    const confettiContainer = document.getElementById('confettiContainer');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      form.style.display = 'none';
+      mesaj.style.display = 'block';
+      baslatKonfeti();
+    });
+
+    function baslatKonfeti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = rastgeleRenk();
+        confetti.style.animationDuration = 2 + Math.random() * 2 + 's';
+        confettiContainer.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    function rastgeleRenk() {
+      const renkler = ['#e74c3c', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6'];
+      return renkler[Math.floor(Math.random() * renkler.length)];
+    }
+  </script>
+
+</body>
+</html>
